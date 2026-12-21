@@ -1,0 +1,15 @@
+.env
+.DS_Store
+meetings.db
+__pycache__/
+node_modules/
+.next/
+~$*
+*.xlsx#
+meeting_transcripts/
+extractions/
+extractions_gemini*/
+compare_report*.html
+compare_verdicts.json
+rename_plan.csv
+moms/
