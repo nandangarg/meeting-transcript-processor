@@ -1,10 +1,10 @@
 # Workflows and troubleshooting
 
 ## Add new transcripts
-1. Drop `.md`/`.txt` exports into `meeting_transcripts/`.
+1. Drop `.md`/`.txt` exports into `data/meeting_transcripts/`.
 2. `python -m mtp ingest` (safe to re-run; only new files are processed).
 3. Check `python -m mtp stats`; look for `! no utterances parsed:` warnings.
-4. Optional: `python -m mtp rename-plan`, review `rename_plan.csv` (low-confidence titles first), then `rename-apply`.
+4. Optional: `python -m mtp rename-plan`, review `data/rename_plan.csv` (low-confidence titles first), then `rename-apply`.
 
 ## Extract action items
 1. Make sure `.env` has `GEMINI_API_KEY`.
@@ -31,4 +31,4 @@ sqlite3 meetings.db "SELECT rowid FROM utterances_fts WHERE utterances_fts MATCH
 | `meeting N already processed; skipping` | See *Re-extract a meeting*. |
 | File ignored by ingest | Extension not `.md`/`.txt`, or name already known from `original_filename`/`rename_log`. |
 | Meeting has `noisy` flag | >50% of words have unknown speaker; title becomes `Unattributed`. Review manually. |
-| Wrong titles | Edit `new_name`/titles in `rename_plan.csv`, or set `meetings.title` with `title_source='user'` (rule titles are recomputed on ingest, user titles are not). |
+| Wrong titles | Edit `new_name`/titles in `data/rename_plan.csv`, or set `meetings.title` with `title_source='user'` (rule titles are recomputed on ingest, user titles are not). |

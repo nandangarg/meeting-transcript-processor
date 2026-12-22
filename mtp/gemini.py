@@ -1,4 +1,4 @@
-"""Three-pass meeting extraction with Gemini (REST, stdlib only).
+"""Three-pass meeting extraction with Gemini (REST via urllib).
 
   python -m mtp.gemini <meeting_id> [<meeting_id> ...]
   env: MTP_DB (db path), GEMINI_MODEL (pass 1, default gemini-3.5-flash), GEMINI_MODEL_2 (passes 2-3, default = GEMINI_MODEL)
@@ -6,7 +6,7 @@
 Pass 1  extract summary / decisions / actions from the transcript.
 Pass 2  gap check: given pass 1 output, find commitments and decisions that were missed.
 Pass 3  open-item review: for each open action item from earlier meetings, was it discussed? what happened to it?
-Output is merged, written to extractions_gemini/mNNN.json and loaded into the DB (unconfirmed).
+Output is merged, written to data/extractions_gemini/mNNN.json and loaded into the DB (unconfirmed).
 """
 import json
 import os
@@ -21,7 +21,7 @@ from .compare import sim
 
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 MODEL2 = os.environ.get("GEMINI_MODEL_2", MODEL)
-OUT = cli.ROOT / os.environ.get("MTP_EXTRACT_DIR", "extractions_gemini")
+OUT = cli.DATA / os.environ.get("MTP_EXTRACT_DIR", "extractions_gemini")  # relative to data/
 
 HEADER = """You work on a noisy auto-generated Teams transcript for @@ME@@ (@@ROLE@@).
 Speaker labels are reliable-ish; the text has caption errors (garbled names, numbers). Fix obvious name errors using the participants list and context.

@@ -17,15 +17,15 @@ def main():
     ap.add_argument("--base", default="extractions")
     ap.add_argument("--verdicts", default="compare_verdicts.json")
     a = ap.parse_args()
-    V = json.loads((cli.ROOT / a.verdicts).read_text())
+    V = json.loads((cli.DATA / a.verdicts).read_text())
     hit = {"important": [0, 0], "minor": [0, 0]}
     for k, v in sorted(V.items()):
         mid, side, i = k.split(":")
         if side != "A" or not v.startswith("real miss"):
             continue
         mid, i = int(mid), int(i)
-        gold = json.loads((cli.ROOT / a.base / f"m{mid:03d}.json").read_text())["actions"][i]
-        cand = json.loads((cli.ROOT / a.dir / f"m{mid:03d}.json").read_text())["actions"]
+        gold = json.loads((cli.DATA / a.base / f"m{mid:03d}.json").read_text())["actions"][i]
+        cand = json.loads((cli.DATA / a.dir / f"m{mid:03d}.json").read_text())["actions"]
         best = max(cand, key=lambda c: sim(c, gold), default=None)
         ok = best is not None and sim(best, gold) >= 0.4
         lvl = "important" if "important" in v else "minor"

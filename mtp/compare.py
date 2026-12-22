@@ -123,7 +123,7 @@ def main():
     ap.add_argument("--out", default="compare_report.html")
     args = ap.parse_args()
     LA, LB = args.labels
-    da, db = cli.ROOT / args.a, cli.ROOT / args.b
+    da, db = cli.DATA / args.a, cli.DATA / args.b
     ids = sorted(int(p.stem[1:]) for p in da.glob("m*.json") if (db / p.name).exists())
     con = cli.connect()
 
@@ -196,7 +196,7 @@ def main():
 {summary}
 {"".join(sections)}
 </main><script>{JS.replace('__OUT__', args.out)}</script></body></html>"""
-    out = cli.ROOT / args.out
+    out = cli.DATA / args.out
     out.write_text(page)
     print(f"wrote {out}  ({len(ids)} meetings)")
     print(f"action recall {pct(tot['matched'], tot['a'])} | precision {pct(tot['matched'], tot['b'])} | decisions {pct(tot['dec_m'], tot['dec_a'])} | "

@@ -1,5 +1,7 @@
 # Evaluating extraction runs
 
+All paths below (`extractions*`, `compare_*`) are relative to the git-ignored `data/` folder.
+
 The repository holds several extraction sets for the same five meetings (9, 19, 22, 27, 50):
 
 | Directory | Meaning |

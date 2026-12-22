@@ -3,13 +3,13 @@
 ## Overview
 
 ```
- meeting_transcripts/*.md|.txt
+ data/meeting_transcripts/*.md|.txt
           │  parse.py  (clean, de-dupe captions, hash)
           ▼
    meetings.db  ◄── schema.sql
    people, meetings, utterances (+FTS5), participants
           │  titles.py  (rule-based titles / filenames)
-          ├────────────► rename_plan.csv ─► rename-apply ─► files renamed + rename_log
+          ├────────────► data/rename_plan.csv ─► rename-apply ─► files renamed + rename_log
           │
           │  gemini.py  (pass 1 extract, pass 2 gap check, pass 3 open-item review)
           ▼
@@ -46,7 +46,7 @@ See [evaluation.md](evaluation.md).
 
 ## Design decisions
 
-- **Stdlib only:** easy to run anywhere; the Gemini client is plain `urllib` with retries on 429/500/503.
+- **Core is stdlib only** (the MOM generator adds pyyaml/openpyxl): easy to run anywhere; the Gemini client is plain `urllib` with retries on 429/500/503.
 - **Rules before LLMs:** parsing, dedupe, titles and flags are deterministic and free; the LLM is used only for meaning.
 - **Everything idempotent and auditable:** hashes for dedupe, `rename_log`, `status_history`, `processed_at`.
 - **Human in the loop:** LLM-proposed action mentions are stored with `confirmed = 0`.

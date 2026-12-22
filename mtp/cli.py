@@ -1,8 +1,9 @@
 """Usage:
   python -m mtp ingest [--rebuild]     parse transcripts -> meetings.db (idempotent)
-  python -m mtp rename-plan            write rename_plan.csv (dry run, touches nothing)
-  python -m mtp rename-apply           execute rename_plan.csv, log to DB
+  python -m mtp rename-plan            write data/rename_plan.csv (dry run, touches nothing)
+  python -m mtp rename-apply           execute data/rename_plan.csv, log to DB
   python -m mtp stats                  quick overview
+  python -m mtp mom <folder>|--all|--new  generate a MOM Excel from a folder of sources (see mtp/mom.py)
 """
 import csv
 import os
@@ -28,8 +29,9 @@ def _load_env():
 
 _load_env()
 DB_PATH = Path(os.environ.get("MTP_DB", ROOT / "meetings.db"))
-TRANSCRIPTS = ROOT / "meeting_transcripts"
-PLAN = ROOT / "rename_plan.csv"
+DATA = ROOT / "data"  # git-ignored: transcripts, extraction runs, reports, rename plan
+TRANSCRIPTS = DATA / "meeting_transcripts"
+PLAN = DATA / "rename_plan.csv"
 ME = os.environ.get("MTP_ME", "Your Name")  # the transcript owner; set MTP_ME in .env
 ROLE = os.environ.get("MTP_ROLE", "manager")
 TINY_WORDS = 150
@@ -308,5 +310,8 @@ def main():
         load(sys.argv[2])
     elif cmd == "stats":
         stats_cmd()
+    elif cmd == "mom":
+        from . import mom
+        mom.main(sys.argv[2:])
     else:
         print(__doc__)
