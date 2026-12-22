@@ -25,6 +25,23 @@ python -m mtp.gemini 22 27 50
 python -m mtp open-actions
 ```
 
+## Web viewer
+
+`web/` is a read-only Next.js viewer over `meetings.db` (meetings, summaries, decisions, action items). Run `ingest` (and extraction) first so the DB has data.
+
+```bash
+cd web
+npm install            # first time only
+npm run dev            # dev server at http://localhost:3000
+
+# or a production build
+npm run build && npm start
+```
+
+- Filter by person: `http://localhost:3000/?person=Full Name`
+- Text search (FTS5): `http://localhost:3000/?q=your+terms`
+- Use a different database: `MTP_DB=/path/to/other.db npm run dev` (default is `../meetings.db`)
+
 ## Generate a MOM (Excel)
 
 Put the sources for one meeting in a git-ignored folder under `moms/` and let the tool do the rest:
